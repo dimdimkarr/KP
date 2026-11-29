@@ -203,24 +203,19 @@ int main(void)
 
         points_count = count_points(xmin, xmax, dx);
         if (points_count <= 0 || points_count > MAX_POINTS)
-
         {
             printf("Слишком много точек. Максимум: %d.\n", MAX_POINTS);
             continue;
         }
-
         if (action == 2)
         {
             print_table(choice, xmin, xmax, dx, type, points_count);
         }
-
         else
         {
             print_graph(choice, xmin, xmax, dx, type, points_count);
         }
-
     }
-
     printf("\nПрограмма завершена.\n");
     return 0;
 }
@@ -239,7 +234,6 @@ double func_v(double x)
     {
         result = log(fabs(cbrt(x)));
     }
-
     else if (x > 0.0)
     {
         for (k = 1; k <= SUM_LIMIT; k++)
@@ -247,7 +241,6 @@ double func_v(double x)
             result += pow((double)k, x * x);
         }
     }
-
     else
     {
         return NAN;
@@ -304,12 +297,10 @@ int in_interval(double x, double xmin, double xmax, int type)
     {
         return 0;
     }
-
     if ((type == 2 || type == 4) && fabs(x - xmin) <= tolerance)
     {
         return 0;
     }
-
     if ((type == 2 || type == 3) && fabs(x - xmax) <= tolerance)
     {
         return 0;
@@ -338,7 +329,6 @@ void print_table(int choice, double xmin, double xmax, double dx, int type, int 
         {
             continue;
         }
-
         if (!is_defined(choice, x))
         {
             printf("| %10.4f | %15s |\n", x, "не определена");
@@ -350,7 +340,6 @@ void print_table(int choice, double xmin, double xmax, double dx, int type, int 
         {
             printf("| %10.4f | %15s |\n", x, "переполнение");
         }
-
         else
         {
             printf("| %10.4f | %15.6f |\n", x, y);
@@ -374,7 +363,6 @@ void print_graph(int choice, double xmin, double xmax, double dx, int type, int 
     double range;
 
     // Поиск минимального и максимального значений
-
     for (i = 0; i < points_count; i++)
     {
         x = xmin + i * dx;
@@ -382,15 +370,12 @@ void print_graph(int choice, double xmin, double xmax, double dx, int type, int 
         {
             continue;
         }
-
         if (!is_defined(choice, x))
         {
             continue;
         }
-
         y = func_value(choice, x);
         if (isfinite(y))
-
         {
             if (y < ymin)
             {
@@ -405,13 +390,11 @@ void print_graph(int choice, double xmin, double xmax, double dx, int type, int 
             found = 1;
         }
     }
-
     if (!found)
     {
         printf("Нет значений для построения графика.\n");
         return;
     }
-
     range = ymax - ymin;
     if (!isfinite(range))
     {
@@ -426,16 +409,13 @@ void print_graph(int choice, double xmin, double xmax, double dx, int type, int 
         {
             axis_col = GRAPH_WIDTH / 2;
         }
-
         else
         {
             axis_col = (int)((0.0 - ymin) / range * (GRAPH_WIDTH - 1));
         }
-
     }
     printf("\nГрафик функции %s\n", (choice == 1) ? "Y(x)" : "V(x)");
     printf("Значения Y: от %.4f до %.4f\n\n", ymin, ymax);
-
     for (i = 0; i < points_count; i++)
     {
         x = xmin + i * dx;
@@ -463,22 +443,18 @@ void print_graph(int choice, double xmin, double xmax, double dx, int type, int 
         {
             point_col = GRAPH_WIDTH / 2;
         }
-
         else
         {
             point_col = (int)((y - ymin) / range * (GRAPH_WIDTH - 1));
         }
-
         if (point_col < 0)
         {
             point_col = 0;
         }
-
         if (point_col >= GRAPH_WIDTH)
         {
             point_col = GRAPH_WIDTH - 1;
         }
-
         for (j = 0; j < GRAPH_WIDTH; j++)
         {
             if (j == point_col)
@@ -495,7 +471,6 @@ void print_graph(int choice, double xmin, double xmax, double dx, int type, int 
             {
                 putchar(' ');
             }
-
         }
         printf("\n");
     }
